@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Что выгоднее? — Калькулятор банковских вкладов</title>
+<style>
+:root{--navy:#172b4d;--blue:#2e6be6;--pale:#eef4ff;--ink:#1f2937;--muted:#64748b;--line:#dce4ef;--green:#16845b;--bg:#f5f7fb}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,Segoe UI,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:linear-gradient(120deg,#142746,#2e6be6);color:white;padding:38px 20px 48px}
+.wrap{max-width:1050px;margin:auto}header .tag{font-size:13px;letter-spacing:.12em;text-transform:uppercase;opacity:.8}h1{font-size:clamp(28px,5vw,44px);line-height:1.12;margin:12px 0}header p{max-width:700px;line-height:1.6;opacity:.9;margin:0}
+main{max-width:1050px;margin:-22px auto 40px;padding:0 18px}.layout{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.card{background:white;border:1px solid var(--line);border-radius:18px;padding:25px;box-shadow:0 8px 28px #172b4d0a}
+h2{font-size:20px;margin:0 0 22px;color:var(--navy)}label{display:block;font-weight:650;font-size:14px;margin:17px 0 8px}
+select,input{width:100%;padding:13px 14px;border:1px solid #cbd5e1;border-radius:10px;font-size:16px;background:#fff;color:var(--ink)}
+input:focus,select:focus{outline:3px solid #2e6be622;border-color:var(--blue)}
+.hint{font-size:12px;color:var(--muted);line-height:1.5;margin-top:7px}
+.range{display:flex;gap:10px;align-items:center}.range input{flex:1}.range span{font-weight:700;white-space:nowrap}
+button{border:0;background:var(--blue);color:white;padding:14px 18px;border-radius:10px;font-size:16px;font-weight:700;cursor:pointer;width:100%;margin-top:22px}
+button:hover{background:#2158c7}
+.result{background:linear-gradient(150deg,#eef4ff,#f8fbff);border:1px solid #d9e6ff;border-radius:15px;padding:20px;margin-bottom:16px}
+.result small{color:var(--muted)}.total{font-size:clamp(28px,4vw,38px);font-weight:800;color:var(--navy);margin:8px 0}.profit{color:var(--green);font-weight:700}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:12px}.stat{padding:15px;border:1px solid var(--line);border-radius:12px}.stat span{display:block;font-size:12px;color:var(--muted);margin-bottom:7px}.stat strong{font-size:18px}
+details{margin-top:15px;color:var(--muted);font-size:13px;line-height:1.55}summary{cursor:pointer;color:var(--navy);font-weight:700}
+table{width:100%;border-collapse:collapse;margin-top:14px;font-size:14px}th,td{text-align:left;padding:11px 8px;border-bottom:1px solid var(--line)}th{color:var(--muted);font-weight:600}
+.note{margin:20px 0;background:#fff7e6;border:1px solid #f4dfb2;padding:15px;border-radius:12px;font-size:13px;line-height:1.55;color:#73521a}
+footer{text-align:center;padding:25px;color:var(--muted);font-size:12px}
+@media(max-width:760px){.layout{grid-template-columns:1fr}header{padding:30px 18px 42px}.card{padding:20px}.stats{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><div class="tag">Учебный проект · Финансовая грамотность</div>
+<h1>Что выгоднее?<br>Калькулятор банковских вкладов</h1>
+<p>Выберите банк, сумму и срок — и узнайте, сколько денег может оказаться у вас в конце периода. Сравните условия и оцените предполагаемый доход.</p></div></header>
+<main><div class="layout">
+<section class="card"><h2>Параметры вклада</h2>
+<label for="bank">Банк</label><select id="bank"><option value="sber">СберБанк — СберВклад</option><option value="alfa">Альфа-Банк — Альфа-Вклад</option><option value="tbank">Т-Банк — вклад в рублях</option></select>
+<label for="amount">Сумма вклада, ₽</label><div class="range"><input id="amount" type="number" min="1000" max="10000000" step="1000" value="100000"><span>₽</span></div><div class="hint">Для примера проекта используется сумма 100 000 ₽. Можно указать другую сумму.</div>
+<label for="months">Период вклада</label><select id="months"><option value="1">1 месяц</option><option value="2">2 месяца</option><option value="3">3 месяца</option><option value="6">6 месяцев</option><option value="9">9 месяцев</option><option value="12" selected>1 год (12 месяцев)</option><option value="18">18 месяцев</option><option value="24">2 года (24 месяца)</option><option value="36">3 года (36 месяцев)</option></select>
+<label for="rate">Годовая ставка, %</label><input id="rate" type="number" min="0" max="100" step="0.01" value="12"><div class="hint" id="ratehint">Ставка по учебной модели проекта. Уточняйте актуальные условия банка.</div>
+<button id="calc">Рассчитать доход</button></section>
+<section class="card"><h2>Результат расчёта</h2><div class="result"><small>Ориентировочная сумма в конце срока</small><div class="total" id="total">112 000 ₽</div><div class="profit" id="profit">Доход: +12 000 ₽</div></div>
+<div class="stats"><div class="stat"><span>Первоначальная сумма</span><strong id="initial">100 000 ₽</strong></div><div class="stat"><span>Срок</span><strong id="term">12 месяцев</strong></div><div class="stat"><span>Ставка годовых</span><strong id="showrate">12%</strong></div><div class="stat"><span>Метод расчёта</span><strong>Без капитализации</strong></div></div>
+<details open><summary>Как считается результат?</summary><p>Доход = сумма вклада × годовая ставка × срок в месяцах ÷ 12.<br>Итоговая сумма = первоначальная сумма + доход. Расчёт предполагает простые проценты и неизменную ставку на весь срок.</p></details>
+<table><thead><tr><th>Банк</th><th>Ставка в модели</th><th>Итог за 1 год при 100 000 ₽</th></tr></thead><tbody><tr><td>СберБанк</td><td>12%</td><td>112 000 ₽</td></tr><tr><td>Альфа-Банк</td><td>11,81%</td><td>111 810 ₽</td></tr><tr><td>Т-Банк</td><td>до 14%</td><td>до 114 000 ₽</td></tr></tbody></table></section></div>
+<div class="note"><b>Важно:</b> это учебный калькулятор на основе ставок, приведённых в проекте, а не официальный калькулятор банков. В проекте указаны ориентировочные ставки: СберБанк — базовые 12%, Альфа-Банк — 11,81% для всех клиентов, Т-Банк — до 14% (верхняя граница). Фактическая ставка зависит от срока, категории клиента и условий продукта. Здесь не учитываются капитализация, налоги, комиссии, пополнения и досрочное закрытие.</div>
+</main><footer>Проект «Что выгоднее: накопления, вклад или инвестиции» · Учебная финансовая модель</footer>
+<script>
+const rates={sber:12,alfa:11.81,tbank:14};
+const names={sber:"СберБанк",alfa:"Альфа-Банк",tbank:"Т-Банк"};
+const $=id=>document.getElementById(id);
+function money(n){return n.toLocaleString("ru-RU",{maximumFractionDigits:2,minimumFractionDigits:2})+" ₽";}
+function recalc(){
+ let amount=Number($("amount").value),months=Number($("months").value),rate=Number($("rate").value);
+ if(!Number.isFinite(amount)||amount<0||!Number.isFinite(rate)||rate<0){$("total").textContent="Проверьте данные";return}
+ let income=amount*rate/100*months/12,total=amount+income;
+ $("total").textContent=money(total);$("profit").textContent="Доход: +"+money(income);
+ $("initial").textContent=money(amount);$("term").textContent=months+" мес.";
+ $("showrate").textContent=rate.toLocaleString("ru-RU")+"%";
+}
+$("bank").addEventListener("change",()=>{let b=$("bank").value;$("rate").value=rates[b];$("ratehint").textContent=b==="tbank"?"14% — верхняя граница из проекта, фактическая ставка может быть ниже.":"Ставка из учебной модели проекта; фактические условия банка могут отличаться.";recalc()});
+$("calc").addEventListener("click",recalc);["amount","months","rate"].forEach(id=>$(id).addEventListener("input",recalc));recalc();
+</script></body></html>
